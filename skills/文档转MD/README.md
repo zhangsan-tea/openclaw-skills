@@ -1,4 +1,4 @@
-# document-to-md
+# 文档转MD
 
 办公文档 → AI 可读 Markdown，一键转换，零外部 Skill 依赖。
 

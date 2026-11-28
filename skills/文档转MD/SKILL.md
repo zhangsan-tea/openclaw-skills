@@ -1,5 +1,5 @@
 ---
-name: document-to-md
+name: 文档转MD
 description: |
   Convert office documents into AI-readable Markdown. Supports PPTX, DOCX, PDF,
   and image OCR. Self-contained with no external skill dependencies. Use when
@@ -7,7 +7,7 @@ description: |
 agent_created: true
 ---
 
-# Document to Markdown Converter
+# 文档转MD
 
 Convert office documents into structured, AI-readable Markdown files. All conversion
 logic is self-contained — no dependency on external skills.
