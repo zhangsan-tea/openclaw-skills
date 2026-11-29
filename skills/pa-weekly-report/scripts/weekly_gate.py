@@ -119,6 +119,16 @@ def main():
     if gaps:
         rows.append(('WARN', '规则93', '全文', f'汉字与英文之间缺半角空格共{gaps}处，集中提示一次；被要求改时统一改出'))
 
+    hits = []
+    for sec, no, ti, b in cur:
+        for m in re.finditer(r'((?:副?局长|副?部长|副?主任|副?司长|副?处长|书记|副?厅长)[\u4e00-\u9fa5]{2,3})(?=[，、。；：（）带一率陪出主参到及等])', ti + b):
+            nm = m.group(1)
+            if nm[len(nm)-3 if False else 0] in '' or re.match(r'(?:副?局长|副?部长|副?主任|副?司长|副?处长|书记|副?厅长)[征围期就感资长对关在将已并要同向]', nm) or nm[-1] in '带赴巡出参陪到在率随主' or nm[-2:] in ('出席', '主持'):
+                continue
+            hits.append(f'{sec}-{no}“{nm}”')
+    if hits:
+        rows.append(('WARN', '规则95', '全文', f'含“职务＋姓名”{len(hits)}处（{"；".join(hits[:8])}{"…" if len(hits)>8 else ""}）：敏感检查、督导、巡视类不写带队人姓名；一般接待副局级及以上可写，请编辑判断'))
+
     ne = sum(1 for r in rows if r[0] == 'ERROR')
     nw = sum(1 for r in rows if r[0] == 'WARN')
     print(f'条目 {len(cur)}；ERROR {ne}；WARN {nw}')
