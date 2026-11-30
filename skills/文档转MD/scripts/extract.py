@@ -70,7 +70,8 @@ def extract_pptx(filepath):
                             if text:
                                 lines.append(f"    {text}")
 
-        if slide.has_notes_slide:
+        # 修复：notes_slide存在但notes_text_frame为空
+        if slide.has_notes_slide and slide.notes_slide and slide.notes_slide.notes_text_frame:
             notes = slide.notes_slide.notes_text_frame.text.strip()
             if notes:
                 lines.append(f"\n[NOTES]\n  {notes}")
